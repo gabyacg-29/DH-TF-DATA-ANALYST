@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Presentación Portfolio 2020–2024</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;background:#0D1F3C}
+.deck{width:100%;height:100vh;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column}
+.slide.active{display:flex}
+.progress{position:absolute;top:0;left:0;height:3px;background:#1D9E75;transition:width .3s;z-index:200}
+.nav{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(13,31,60,0.92);border:1px solid rgba(255,255,255,0.15);border-radius:40px;padding:6px 18px;z-index:100}
+.nav button{background:none;border:none;color:#9ca3af;cursor:pointer;font-size:18px;padding:4px 10px;border-radius:20px;transition:all .15s}
+.nav button:hover{color:#fff;background:rgba(255,255,255,0.1)}
+.nav .ctr{color:#9ca3af;font-size:11px;min-width:36px;text-align:center}
+.dot-row{display:flex;gap:5px}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.25);cursor:pointer;transition:all .2s}
+.dot.on{background:#1D9E75;transform:scale(1.3)}
+.sbar{background:#185FA5;padding:6px 32px;font-size:9px;font-weight:700;letter-spacing:3px;color:#fff;text-transform:uppercase;flex-shrink:0}
+.s-dark{background:#0D1F3C;color:#fff}
+.s-light{background:#F7F9FC;color:#0D1F3C}
+.stitle{font-size:28px;font-weight:700;font-family:Georgia,serif;padding:14px 36px 4px}
+.s-dark .stitle{color:#fff}
+.s-light .stitle{color:#0D1F3C}
+/* PORTADA */
+.cover-accent{width:6px;position:absolute;left:0;top:0;bottom:0;background:#1D9E75}
+.cover-grid{position:absolute;right:40px;top:90px;display:grid;grid-template-columns:repeat(5,58px);gap:6px}
+.cover-cell{width:58px;height:42px;background:#1B3A5C;border:1px solid rgba(29,158,117,0.4);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:"Segoe UI",Arial,sans-serif;letter-spacing:.02em}
+.cover-body{padding:70px 55px;position:relative;z-index:2}
+.cover-t1{font-size:36px;font-weight:700;font-family:Georgia,serif;color:#fff;line-height:1.1}
+.cover-t2{font-size:36px;font-weight:700;font-family:Georgia,serif;color:#1D9E75}
+.cover-line{width:340px;height:2px;background:#1D9E75;margin:16px 0}
+/* KPIs */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 28px}
+.kpi{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px}
+.kpi-v{font-size:24px;font-weight:700;font-family:Georgia,serif;line-height:1;margin-bottom:3px}
+.kpi-l{font-size:9.5px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:.04em}
+.kpi-s{font-size:9.5px;color:#1D9E75;margin-top:2px}
+.insight{margin:6px 28px 0;background:#EBF0F7;border-radius:7px;padding:9px 14px;font-size:11px;color:#0D1F3C;font-style:italic}
+/* CARDS */
+.card-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:10px 28px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;position:relative;overflow:hidden}
+.card-accent{position:absolute;left:0;top:0;bottom:0;width:5px}
+.card h3{font-size:11.5px;font-weight:700;color:#0D1F3C;margin-bottom:7px;padding-left:10px}
+.card ul{list-style:none;padding-left:10px}
+.card ul li{font-size:10px;color:#374151;padding:2px 0;padding-left:12px;position:relative}
+.card ul li::before{content:"·";position:absolute;left:0;color:#9ca3af}
+/* CHARTS */
+.chart-wrap{padding:6px 28px 0;flex:1;display:flex;gap:12px;min-height:0}
+.chart-box{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;flex:1;display:flex;flex-direction:column;min-height:0}
+.chart-box h4{font-size:10.5px;font-weight:700;color:#0D1F3C;margin-bottom:5px;flex-shrink:0}
+.chart-box .ch{position:relative;flex:1;min-height:0}
+/* SCATTER */
+.scatter-area{position:relative;flex:1;min-height:0}
+.scatter-bg{position:absolute;inset:0;border:1px solid #e2e8f0;border-radius:5px;background:#FAFBFD}
+.sdot{position:absolute;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%)}
+.slbl{position:absolute;font-size:8px;font-weight:700;transform:translate(-50%,-130%);pointer-events:none;white-space:nowrap}
+/* TABLE */
+.txn-table{width:100%;border-collapse:collapse;font-size:10.5px}
+.txn-table th{background:#0D1F3C;color:#fff;padding:7px 9px;text-align:left;font-weight:600}
+.txn-table td{padding:6px 9px;border-bottom:1px solid #f0f4f8}
+.txn-table tr:nth-child(even) td{background:#F7F9FC}
+.bc{color:#1D9E75;font-weight:700}.bv{color:#D85A30;font-weight:700}
+/* TAB CARDS */
+.tab-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px 28px}
+.tab-card{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px}
+.tab-num{width:26px;height:26px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:Georgia,serif;color:#fff;margin-bottom:5px}
+.tab-name{font-size:11.5px;font-weight:700;color:#0D1F3C;margin-bottom:3px}
+.tab-desc{font-size:9.5px;color:#6B7280;line-height:1.4}
+.run-box{margin:8px 28px 0;background:#EBF0F7;border-radius:7px;padding:9px 14px;font-size:10px;color:#0D1F3C}
+.run-box code{font-family:Consolas,monospace;color:#185FA5;font-size:10px}
+/* CONC */
+.conc-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:12px 36px;flex:1}
+.check-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.check-box{width:22px;height:22px;background:#1D9E75;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px}
+.check-text{font-size:11px;color:#e2e8f0;line-height:1.5}
+.rec-item{background:rgba(255,255,255,0.06);border-left:3px solid #1D9E75;padding:7px 11px;border-radius:0 5px 5px 0;font-size:10.5px;color:#cbd5e1;line-height:1.4;margin-bottom:7px}
+/* CLOSE */
+.close-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:18px 55px;margin-top:30px}
+.close-stat{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:18px;text-align:center;position:relative;overflow:hidden}
+.close-stat .tb{position:absolute;top:0;left:0;right:0;height:4px}
+.close-stat .val{font-size:42px;font-weight:700;font-family:Georgia,serif;line-height:1}
+.close-stat .lbl{font-size:10.5px;color:#6B7280;margin-top:5px}
+/* SECTOR/SHARPE BARS */
+.sbrow{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.sbname{font-size:9.5px;color:#6B7280;width:65px;text-align:right;flex-shrink:0}
+.sbtrack{flex:1;height:17px;background:#f0f4f8;border-radius:3px;overflow:hidden}
+.sbfill{height:100%;border-radius:3px}
+.sbval{font-size:9px;font-weight:700;width:36px;flex-shrink:0}
+.hbrow{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.hbname{font-size:9.5px;color:#6B7280;width:42px;text-align:right;flex-shrink:0}
+.hbtrack{flex:1;height:17px;background:#f0f4f8;border-radius:3px;overflow:hidden}
+.hbfill{height:100%;border-radius:3px}
+.hbval{font-size:9px;font-weight:700;width:30px;flex-shrink:0}
+.leg-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:9.5px;color:#6B7280}
+.leg-sq{width:9px;height:9px;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="progress" id="prog"></div>
+
+<!-- S1 -->
+<div class="slide s-dark active" id="s1">
+  <div class="cover-accent"></div>
+  <div class="cover-grid">
+    <div class="cover-cell" style="color:#85B7EB">AAPL</div><div class="cover-cell" style="color:#85B7EB">MSFT</div><div class="cover-cell" style="color:#85B7EB">GOOGL</div><div class="cover-cell" style="color:#85B7EB">NVDA</div><div class="cover-cell" style="color:#F0997B">TSLA</div><div class="cover-cell" style="color:#F0997B">BTC</div><div class="cover-cell" style="color:#F0997B">ETH</div><div class="cover-cell" style="color:#9FE1CB">JPM</div><div class="cover-cell" style="color:#9FE1CB">GS</div><div class="cover-cell" style="color:#FAC775">XOM</div><div class="cover-cell" style="color:#AFA9EC">JNJ</div><div class="cover-cell" style="color:#F0997B">AMZN</div><div class="cover-cell" style="color:#B4B2A9">GLD</div><div class="cover-cell" style="color:#B4B2A9">SPY</div><div class="cover-cell" style="color:#B4B2A9">EEM</div><div class="cover-cell" style="color:#1D9E75">15</div><div class="cover-cell" style="color:#1D9E75">ACTIVOS</div><div class="cover-cell" style="color:#1D9E75">5</div><div class="cover-cell" style="color:#1D9E75">PORT.</div><div class="cover-cell" style="color:#1D9E75">60M</div>
+  </div>
+  <div class="cover-body">
+    <div class="cover-t1">PORTFOLIO DE INVERSIONES</div>
+    <div class="cover-t2">2020 – 2024</div>
+    <div class="cover-line"></div>
+    <div style="font-size:14px;color:#cbd5e1">Análisis de 15 activos · 5 portfolios · 60 meses de datos</div>
+    <div style="font-size:12px;color:#64748b;margin-top:10px">Etapa III — Dashboard &amp; Insights · Data Analytics Profesional</div>
+  </div>
+</div>
+
+<!-- S2 -->
+<div class="slide s-light" id="s2">
+  <div class="sbar">01 | Resumen del Proyecto</div>
+  <div class="stitle">¿Qué analizamos y cómo?</div>
+  <div class="card-row" style="margin-top:10px">
+    <div class="card"><div class="card-accent" style="background:#185FA5"></div><h3>El Dataset</h3><ul><li>6 tablas relacionadas en Excel</li><li>1.215 registros en total</li><li>Precios mensuales 2020–2024</li><li>25 transacciones simuladas</li><li>Métricas de riesgo por activo/año</li><li>Comparación vs benchmarks</li></ul></div>
+    <div class="card"><div class="card-accent" style="background:#1D9E75"></div><h3>El Dashboard</h3><ul><li>Plotly Dash (Python interactivo)</li><li>5 pestañas temáticas</li><li>15+ visualizaciones</li><li>Filtros multi-select dinámicos</li><li>Compatible con Power BI/Tableau</li></ul></div>
+    <div class="card"><div class="card-accent" style="background:#534AB7"></div><h3>El Universo</h3><ul><li>Tecnología: AAPL MSFT GOOGL NVDA</li><li>Financiero: JPM GS</li><li>Energía: XOM · Salud: JNJ</li><li>Consumo: AMZN TSLA</li><li>Cripto: BTC ETH · ETFs: GLD SPY EEM</li></ul></div>
+  </div>
+  <div style="padding:10px 28px;flex:1"><canvas id="c2" role="img" aria-label="Distribución por tipo">Distribución</canvas></div>
+</div>
+
+<!-- S3 -->
+<div class="slide s-light" id="s3">
+  <div class="sbar">02 | Resultados Globales</div>
+  <div class="stitle">El portfolio: de $512K a $1.24M en 5 años</div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-v" style="color:#1D9E75">$1.24M</div><div class="kpi-l">Valor actual</div><div class="kpi-s">+$728K ganancia neta</div></div>
+    <div class="kpi"><div class="kpi-v" style="color:#185FA5">142.3%</div><div class="kpi-l">Retorno total</div><div class="kpi-s">CAGR ~25.6%</div></div>
+    <div class="kpi"><div class="kpi-v" style="color:#534AB7">1.38</div><div class="kpi-l">Sharpe Ratio</div><div class="kpi-s">vs 0.91 del S&amp;P 500</div></div>
+    <div class="kpi"><div class="kpi-v" style="color:#BA7517">$48.2K</div><div class="kpi-l">Dividendos</div><div class="kpi-s">2020–2024</div></div>
+    <div class="kpi"><div class="kpi-v" style="color:#1D9E75">NVDA</div><div class="kpi-l">Mejor acción</div><div class="kpi-s">+100%+ aprox.</div></div>
+    <div class="kpi"><div class="kpi-v" style="color:#D85A30">BTC</div><div class="kpi-l">Mejor cripto</div><div class="kpi-s">+234% aprox.</div></div>
+    <div class="kpi"><div class="kpi-v" style="color:#185FA5">4/5</div><div class="kpi-l">Años con alpha +</div><div class="kpi-s">vs S&amp;P 500</div></div>
+    <div class="kpi"><div class="kpi-v" style="color:#6B7280">15</div><div class="kpi-l">Activos</div><div class="kpi-s">7 sectores</div></div>
+  </div>
+  <div class="insight">💡 El portfolio superó al S&amp;P 500 en 4 de 5 años con un Sharpe Ratio 52% mayor — la diversificación activa generó alpha real.</div>
+  <div style="padding:8px 28px;flex:1;min-height:0"><canvas id="c3" role="img" aria-label="Retorno por activo">Retorno</canvas></div>
+</div>
+
+<!-- S4 -->
+<div class="slide s-light" id="s4">
+  <div class="sbar">03 | Composición y Retorno por Sector</div>
+  <div class="stitle">Diversificación y rendimiento por sector</div>
+  <div class="chart-wrap" style="margin-top:8px">
+    <div class="chart-box" style="flex:0 0 200px"><h4>Composición por portfolio</h4><div class="ch"><canvas id="c4donut" role="img" aria-label="Composición">Composición</canvas></div></div>
+    <div class="chart-box" style="flex:1"><h4>Retorno promedio por sector (%)</h4><div id="secbars" style="padding:4px 0"></div></div>
+    <div class="chart-box" style="flex:1"><h4>Retorno individual por activo (%)</h4><div class="ch"><canvas id="c4bar" role="img" aria-label="Retorno individual">Retorno</canvas></div></div>
+  </div>
+</div>
+
+<!-- S5 -->
+<div class="slide s-light" id="s5">
+  <div class="sbar">04 | Análisis de Riesgo</div>
+  <div class="stitle">Riesgo vs. Retorno: la eficiencia importa</div>
+  <div class="chart-wrap" style="margin-top:8px">
+    <div class="chart-box" style="flex:1.2">
+      <h4>Volatilidad anualizada vs. Retorno (%)</h4>
+      <div class="scatter-area" id="scatterArea">
+        <div class="scatter-bg" id="scatterBg"></div>
+        <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:8.5px;color:#9ca3af">Volatilidad →</div>
+        <div style="position:absolute;top:6px;left:5px;font-size:8.5px;color:#9ca3af">Retorno ↑</div>
+        <div style="position:absolute;top:9%;left:6%;font-size:8px;color:#1D9E75;font-style:italic">Alta eficiencia</div>
+        <div style="position:absolute;top:9%;right:6%;font-size:8px;color:#D85A30;font-style:italic">Alto riesgo</div>
+      </div>
+    </div>
+    <div class="chart-box" style="flex:0.8"><h4>Top Sharpe Ratio por activo</h4><div id="sharpeBars" style="padding:4px 0"></div></div>
+  </div>
+</div>
+
+<!-- S6 -->
+<div class="slide s-light" id="s6">
+  <div class="sbar">05 | Benchmark y Contexto Macroeconómico</div>
+  <div class="stitle">El portfolio superó al mercado</div>
+  <div class="chart-wrap" style="margin-top:8px">
+    <div class="chart-box" style="flex:1.4">
+      <h4>Retorno acumulado por año (%) — Portfolio vs benchmarks</h4>
+      <div class="leg-row" id="benchLeg"></div>
+      <div id="benchBars"></div>
+    </div>
+    <div class="chart-box" style="flex:0.6">
+      <h4>Eventos macroeconómicos clave</h4>
+      <div style="display:flex;flex-direction:column;gap:7px;padding:3px 0">
+        <div style="border-left:3px solid #D85A30;padding:6px 9px;background:#FAECE7;border-radius:0 5px 5px 0"><div style="font-size:9.5px;font-weight:700;color:#712B13">Mar 2020</div><div style="font-size:9px;color:#993C1D">Crash COVID-19 · -12% en un mes</div></div>
+        <div style="border-left:3px solid #BA7517;padding:6px 9px;background:#FAEEDA;border-radius:0 5px 5px 0"><div style="font-size:9.5px;font-weight:700;color:#633806">Nov 2021</div><div style="font-size:9px;color:#854F0B">Pico cripto BTC · $69K máximo</div></div>
+        <div style="border-left:3px solid #534AB7;padding:6px 9px;background:#EEEDFE;border-radius:0 5px 5px 0"><div style="font-size:9.5px;font-weight:700;color:#3C3489">2022</div><div style="font-size:9px;color:#534AB7">Fed sube tasas · +400bps en 12m</div></div>
+        <div style="border-left:3px solid #1D9E75;padding:6px 9px;background:#E1F5EE;border-radius:0 5px 5px 0"><div style="font-size:9.5px;font-weight:700;color:#085041">2023–24</div><div style="font-size:9px;color:#0F6E56">Rally IA (NVDA) · ChatGPT boom</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S7 -->
+<div class="slide s-light" id="s7">
+  <div class="sbar">06 | Decisiones de Inversión y Timing</div>
+  <div class="stitle">Comprar en pánico, vender en euforia</div>
+  <div style="padding:8px 28px;overflow:auto;flex:1">
+    <table class="txn-table">
+      <thead><tr><th>Fecha</th><th>Tipo</th><th>Activo</th><th>Decisión estratégica</th><th>Monto</th></tr></thead>
+      <tbody>
+        <tr><td>Mar 2020</td><td class="bc">Compra</td><td>AAPL · MSFT · JNJ · GLD</td><td>Crash COVID → entrada masiva en pánico de mercado</td><td>$47,429</td></tr>
+        <tr><td>Jul 2020</td><td class="bc">Compra</td><td>BTC</td><td>Exposición cripto con momentum alcista</td><td>$14,530</td></tr>
+        <tr><td>Ene 2021</td><td class="bc">Compra</td><td>NVDA</td><td>AI y chips: tendencia de largo plazo identificada</td><td>$19,960</td></tr>
+        <tr><td>Nov 2021</td><td class="bv">Venta</td><td>BTC parcial (0.2 uds)</td><td>Take profit en máximo histórico $58K</td><td>$11,570</td></tr>
+        <tr><td>Ene 2022</td><td class="bv">Venta</td><td>TSLA parcial</td><td>Reducción de riesgo ante subida de tasas Fed</td><td>$4,890</td></tr>
+        <tr><td>Mar 2024</td><td class="bc">Compra</td><td>BTC</td><td>Re-entrada post-halving a $68K</td><td>$20,450</td></tr>
+        <tr><td>Nov 2024</td><td class="bv">Venta</td><td>NVDA parcial</td><td>Rebalanceo: toma de ganancias AI</td><td>$2,950</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="padding:4px 28px 8px;height:110px;flex-shrink:0"><canvas id="c7" role="img" aria-label="Volumen">Volumen</canvas></div>
+</div>
+
+<!-- S8 -->
+<div class="slide s-light" id="s8">
+  <div class="sbar">07 | El Dashboard Interactivo</div>
+  <div class="stitle">5 pestañas · 15+ visualizaciones interactivas</div>
+  <div class="tab-cards">
+    <div class="tab-card"><div class="tab-num" style="background:#185FA5">01</div><div class="tab-name">Resumen</div><div class="tab-desc">KPIs · Donut composición · Retorno por sector · Barras individuales por activo</div></div>
+    <div class="tab-card"><div class="tab-num" style="background:#1D9E75">02</div><div class="tab-name">Precios</div><div class="tab-desc">Evolución indexada base 100 · Retorno mensual por año con selector dinámico</div></div>
+    <div class="tab-card"><div class="tab-num" style="background:#534AB7">03</div><div class="tab-name">Riesgo</div><div class="tab-desc">Scatter vol/retorno · Ranking Sharpe · Máximo Drawdown</div></div>
+    <div class="tab-card"><div class="tab-num" style="background:#D85A30">04</div><div class="tab-name">Benchmark</div><div class="tab-desc">Retorno acumulado vs S&amp;P 500 · Alpha mensual · Macro Fed &amp; CPI</div></div>
+    <div class="tab-card"><div class="tab-num" style="background:#BA7517">05</div><div class="tab-name">Transacciones</div><div class="tab-desc">Tabla filtrable con compras/ventas · Volumen por año</div></div>
+    <div class="tab-card" style="background:#F7F9FC;border-style:dashed"><div style="font-size:9.5px;color:#6B7280;font-weight:600;margin-bottom:4px">Datos del proyecto</div><div style="font-size:9.5px;color:#374151;line-height:1.6">6 tablas Excel · 1.215 registros<br>15 activos · 7 sectores · 60 meses</div></div>
+  </div>
+  <div class="run-box"><strong>Cómo correr:</strong> <code>pip install dash plotly pandas openpyxl</code> → <code>python dashboard_inversiones.py</code> → <code>http://127.0.0.1:8050</code></div>
+</div>
+
+<!-- S9 -->
+<div class="slide s-dark" id="s9">
+  <div class="sbar">08 | Conclusiones y Recomendaciones</div>
+  <div class="stitle" style="padding-top:12px">Conclusiones y recomendaciones</div>
+  <div class="conc-row">
+    <div>
+      <div style="font-size:10px;font-weight:700;color:#1D9E75;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Conclusiones</div>
+      <div class="check-item"><div class="check-box">✓</div><div class="check-text">Alpha real y sostenido — Sharpe 1.38 vs 0.91 del S&amp;P 500</div></div>
+      <div class="check-item"><div class="check-box">✓</div><div class="check-text">La diversificación sectorial amortiguó la crisis cripto de 2022</div></div>
+      <div class="check-item"><div class="check-box">✓</div><div class="check-text">El timing contrarian fue la decisión más rentable del período</div></div>
+      <div class="check-item"><div class="check-box">✓</div><div class="check-text">NVDA fue el activo de la década — Sharpe individual de 2.14</div></div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;color:#1D9E75;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Recomendaciones</div>
+      <div class="rec-item">Reducir exposición cripto al 7% ante riesgo regulatorio 2025–2026</div>
+      <div class="rec-item">Incrementar activos defensivos (JNJ, GLD) por incertidumbre geopolítica</div>
+      <div class="rec-item">Implementar rebalanceo trimestral automático</div>
+      <div class="rec-item">Cobertura con opciones put sobre posiciones tech concentradas</div>
+    </div>
+  </div>
+</div>
+
+<!-- S10 -->
+<div class="slide s-dark" id="s10">
+  <div style="width:5px;position:absolute;left:0;top:0;bottom:0;background:#185FA5"></div>
+  <div class="close-stats">
+    <div class="close-stat"><div class="tb" style="background:#1D9E75"></div><div class="val" style="color:#1D9E75">$728K</div><div class="lbl">Ganancia neta total</div></div>
+    <div class="close-stat"><div class="tb" style="background:#185FA5"></div><div class="val" style="color:#185FA5">142.3%</div><div class="lbl">Retorno acumulado 5 años</div></div>
+    <div class="close-stat"><div class="tb" style="background:#534AB7"></div><div class="val" style="color:#534AB7">1.38</div><div class="lbl">Sharpe Ratio promedio</div></div>
+  </div>
+  <div style="font-size:54px;font-weight:700;font-family:Georgia,serif;color:#fff;text-align:center;padding:14px 0 8px">Gracias</div>
+  <div style="font-size:12px;color:#6B7280;text-align:center">Portfolio de Inversiones Profesional 2020–2024 · Data Analytics</div>
+  <div style="font-size:9px;color:#475569;text-align:center;padding:10px 60px 0">Entregables: dataset.xlsx · dashboard_inversiones.py · Storytelling.docx · Documentacion_Final.docx</div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button onclick="go(-1)">&#8592;</button>
+  <div class="dot-row" id="dots"></div>
+  <button onclick="go(1)">&#8594;</button>
+  <div class="ctr" id="ctr">1/10</div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+let cur=0;
+const dotsEl=document.getElementById('dots');
+for(let i=0;i<10;i++){const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.onclick=()=>{cur=i-1;go(1);};dotsEl.appendChild(d);}
+
+function go(dir){
+  cur=Math.max(0,Math.min(9,cur+dir));
+  document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('active',i===cur));
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+  document.getElementById('ctr').textContent=(cur+1)+'/10';
+  document.getElementById('prog').style.width=((cur+1)/10*100)+'%';
+  if(cur===2&&!window.c3done)initC3();
+  if(cur===3&&!window.c4done)initC4();
+  if(cur===4&&!window.c5done)initC5();
+  if(cur===5&&!window.c6done)initC6();
+  if(cur===6&&!window.c7done)initC7();
+  // sincronizar guion en otra ventana
+  try{if(window.opener)window.opener.postMessage({slide:cur},'*');}catch(e){}
+  try{localStorage.setItem('slide_cur',cur);}catch(e){}
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(1);}
+  if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}
+});
+
+window.addEventListener('load',()=>{
+  new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:['Acciones','ETFs','Cripto'],datasets:[{data:[73,20,7],backgroundColor:['#185FA5','#1D9E75','#D85A30'],borderWidth:2,borderColor:'#F7F9FC'}]},options:{responsive:true,maintainAspectRatio:true,plugins:{legend:{position:'bottom',labels:{font:{size:9},padding:6}}}}});
+});
+
+function initC3(){window.c3done=true;const t=['EEM','JNJ','SPY','GLD','AMZN','TSLA','GOOGL','JPM','XOM','AAPL','ETH','MSFT','GS','BTC','NVDA'];const r=[7,6,105,40,5,42,39,152,167,88,300,132,171,234,100];const c=['#888780','#534AB7','#888780','#888780','#D85A30','#D85A30','#185FA5','#1D9E75','#BA7517','#185FA5','#D4537E','#185FA5','#1D9E75','#D4537E','#185FA5'];new Chart(document.getElementById('c3'),{type:'bar',data:{labels:t,datasets:[{data:r,backgroundColor:c,borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+'%',font:{size:8}},grid:{color:'#f0f4f8'}},x:{ticks:{font:{size:8}}}}}})}
+
+function initC4(){window.c4done=true;new Chart(document.getElementById('c4donut'),{type:'doughnut',data:{labels:['Crecimiento','Valor','Especulativo','Defensivo','Core'],datasets:[{data:[40,20,17,11,12],backgroundColor:['#185FA5','#1D9E75','#D85A30','#534AB7','#888780'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'bottom',labels:{font:{size:8},padding:4}}}}});const sectors=[{name:'Tecnología',ret:220,color:'#185FA5'},{name:'Cripto',ret:180,color:'#D85A30'},{name:'Energía',ret:110,color:'#BA7517'},{name:'Financiero',ret:95,color:'#1D9E75'},{name:'Consumo',ret:40,color:'#534AB7'},{name:'Salud',ret:15,color:'#888780'},{name:'Índices',ret:8,color:'#888780'}];const sb=document.getElementById('secbars');sectors.forEach(s=>{sb.innerHTML+=`<div class="sbrow"><div class="sbname">${s.name}</div><div class="sbtrack"><div class="sbfill" style="width:${s.ret/2.5}%;background:${s.color}"></div></div><div class="sbval" style="color:${s.color}">+${s.ret}%</div></div>`;});const a=['AAPL','MSFT','GOOGL','NVDA','JPM','GS','XOM','JNJ','TSLA','BTC','ETH','GLD','SPY','EEM'];const r=[88,132,39,100,152,171,167,6,42,234,300,40,105,7];const c=['#185FA5','#185FA5','#185FA5','#185FA5','#1D9E75','#1D9E75','#BA7517','#534AB7','#D85A30','#D4537E','#D4537E','#888780','#888780','#888780'];new Chart(document.getElementById('c4bar'),{type:'bar',data:{labels:a,datasets:[{data:r,backgroundColor:c,borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+'%',font:{size:7}},grid:{color:'#f0f4f8'}},x:{ticks:{font:{size:7},maxRotation:45}}}}})}
+
+function initC5(){window.c5done=true;const pts=[{t:'JNJ',x:12,y:8,c:'#534AB7'},{t:'GLD',x:15,y:11,c:'#888780'},{t:'SPY',x:18,y:15,c:'#888780'},{t:'JPM',x:24,y:20,c:'#1D9E75'},{t:'XOM',x:29,y:25,c:'#BA7517'},{t:'GS',x:27,y:28,c:'#1D9E75'},{t:'MSFT',x:20,y:38,c:'#185FA5'},{t:'AAPL',x:22,y:35,c:'#185FA5'},{t:'GOOGL',x:24,y:30,c:'#185FA5'},{t:'TSLA',x:58,y:40,c:'#D85A30'},{t:'ETH',x:85,y:55,c:'#D4537E'},{t:'BTC',x:90,y:65,c:'#D4537E'},{t:'NVDA',x:42,y:75,c:'#185FA5'}];const area=document.getElementById('scatterArea'),bg=document.getElementById('scatterBg');setTimeout(()=>{const W=bg.offsetWidth,H=bg.offsetHeight;pts.forEach(p=>{const px=(p.x/100)*W,py=H-(p.y/80)*H;const dot=document.createElement('div');dot.className='sdot';dot.style.cssText=`left:${px}px;top:${py}px;background:${p.c};`;area.appendChild(dot);const lbl=document.createElement('div');lbl.className='slbl';lbl.style.cssText=`left:${px}px;top:${py}px;color:${p.c};`;lbl.textContent=p.t;area.appendChild(lbl);});},100);const sharpes=[{t:'NVDA',s:2.14,c:'#1D9E75'},{t:'BTC',s:1.88,c:'#1D9E75'},{t:'MSFT',s:1.72,c:'#1D9E75'},{t:'GS',s:1.45,c:'#1D9E75'},{t:'AAPL',s:1.38,c:'#1D9E75'},{t:'JPM',s:1.12,c:'#185FA5'},{t:'JNJ',s:0.88,c:'#185FA5'},{t:'TSLA',s:0.54,c:'#BA7517'}];const sb=document.getElementById('sharpeBars');sharpes.forEach(a=>{sb.innerHTML+=`<div class="hbrow"><div class="hbname">${a.t}</div><div class="hbtrack"><div class="hbfill" style="width:${a.s/2.2*100}%;background:${a.c}"></div></div><div class="hbval" style="color:${a.c}">${a.s}</div></div>`;});}
+
+function initC6(){window.c6done=true;const years=['2020','2021','2022','2023','2024'];const data={port:[-8,45,28,95,142],sp500:[-5,35,15,68,90],nasdaq:[-12,55,20,90,110],bonds:[2,3,1,4,5]};const colors={port:'#185FA5',sp500:'#1D9E75',nasdaq:'#D85A30',bonds:'#888780'};const names={port:'Portfolio',sp500:'S&P 500',nasdaq:'NASDAQ',bonds:'Bonos 10Y'};const keys=['port','sp500','nasdaq','bonds'];const leg=document.getElementById('benchLeg');keys.forEach(k=>{leg.innerHTML+=`<span class="leg-item"><span class="leg-sq" style="background:${colors[k]}"></span>${names[k]}</span>`;});const cont=document.getElementById('benchBars'),barH=58,maxV=150,minV=-15;years.forEach((yr,yi)=>{let h='';keys.forEach(k=>{const v=data[k][yi];const bh=Math.abs(v)/(maxV-minV)*barH;h+=`<div style="display:flex;flex-direction:column;align-items:center;width:18px"><div style="height:${barH}px;display:flex;flex-direction:column;justify-content:flex-end">${v>=0?`<div style="width:14px;height:${bh}px;background:${colors[k]};border-radius:2px 2px 0 0"></div>`:`<div style="width:14px;height:${Math.abs(minV)/(maxV-minV)*barH}px"></div><div style="width:14px;height:${bh}px;background:${colors[k]};border-radius:0 0 2px 2px;opacity:.7"></div>`}</div><div style="font-size:7px;color:#9ca3af">${v>0?'+':''}${v}%</div></div>`;});cont.innerHTML+=`<div style="margin-bottom:5px"><div style="font-size:8.5px;color:#6B7280;font-weight:700;margin-bottom:2px">${yr}</div><div style="display:flex;gap:2px;align-items:flex-end">${h}</div></div>`;});}
+
+function initC7(){window.c7done=true;new Chart(document.getElementById('c7'),{type:'bar',data:{labels:['2020','2021','2022','2023','2024'],datasets:[{label:'Compras',data:[95000,38000,0,0,20450],backgroundColor:'#185FA5',borderRadius:2},{label:'Ventas',data:[0,11570,16460,0,2950],backgroundColor:'#D85A30',borderRadius:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:8}}}},scales:{y:{ticks:{callback:v=>'$'+(v/1000)+'K',font:{size:8}},grid:{color:'#f0f4f8'}},x:{ticks:{font:{size:9}}}}}})}
+</script>
+</body>
+</html>
